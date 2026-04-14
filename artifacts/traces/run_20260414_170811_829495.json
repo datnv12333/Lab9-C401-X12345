@@ -1,0 +1,72 @@
+{
+  "task": "SLA xử lý ticket P1 là bao lâu?",
+  "route_reason": "task contains P1/escalation/ticket keyword → retrieval_worker",
+  "risk_high": false,
+  "needs_tool": false,
+  "hitl_triggered": true,
+  "retrieved_chunks": [],
+  "retrieved_sources": [],
+  "policy_result": {},
+  "mcp_tools_used": [],
+  "worker_io_logs": [
+    {
+      "worker": "retrieval_worker",
+      "input": {
+        "task": "SLA xử lý ticket P1 là bao lâu?",
+        "top_k": 3,
+        "collections": [
+          "day09_it"
+        ]
+      },
+      "output": {
+        "chunks_count": 0,
+        "sources": [],
+        "collections": [
+          "day09_it"
+        ]
+      },
+      "error": null
+    },
+    {
+      "worker": "synthesis_worker",
+      "input": {
+        "task": "SLA xử lý ticket P1 là bao lâu?",
+        "chunks_count": 0,
+        "has_policy": false
+      },
+      "output": {
+        "answer_length": 64,
+        "sources": [],
+        "confidence": 0.1
+      },
+      "error": null
+    }
+  ],
+  "retrieval_top_k": 3,
+  "retrieval_collections": [
+    "day09_it"
+  ],
+  "final_answer": "Không đủ thông tin trong tài liệu nội bộ để trả lời câu hỏi này.",
+  "sources": [],
+  "confidence": 0.1,
+  "history": [
+    "[supervisor] received task: SLA xử lý ticket P1 là bao lâu?",
+    "[supervisor] route=retrieval_worker reason=task contains P1/escalation/ticket keyword → retrieval_worker",
+    "[retrieval_worker] retrieved 0 chunks from []",
+    "[synthesis_worker] confidence low → hitl_triggered=True",
+    "[synthesis_worker] answer generated, confidence=0.1, sources=[]",
+    "[graph] completed in 10904ms"
+  ],
+  "workers_called": [
+    "retrieval_worker",
+    "synthesis_worker"
+  ],
+  "supervisor_route": "retrieval_worker",
+  "latency_ms": 10904,
+  "run_id": "run_20260414_170811_829495",
+  "supervisor_mode": "keyword",
+  "supervisor_model": "",
+  "supervisor_raw_response": "",
+  "supervisor_used_fallback": true,
+  "question_id": "q01"
+}

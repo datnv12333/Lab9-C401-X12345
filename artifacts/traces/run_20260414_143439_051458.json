@@ -1,0 +1,116 @@
+{
+  "task": "ERR-403-AUTH là lỗi gì và cách xử lý?",
+  "route_reason": "task contains unknown error code (ERR-*) with high risk → human_review | human approved → retrieval",
+  "risk_high": true,
+  "needs_tool": false,
+  "hitl_triggered": true,
+  "retrieved_chunks": [
+    {
+      "text": "Chính sách này áp dụng cho tất cả các đơn hàng được đặt trên hệ thống nội bộ kể từ ngày 01/02/2026.\nCác đơn hàng đặt trước ngày có hiệu lực sẽ áp dụng theo chính sách hoàn tiền phiên bản 3.",
+      "source": "policy_refund_v4.txt",
+      "score": 0.4261,
+      "metadata": {
+        "access": "internal",
+        "effective_date": "2026-02-01",
+        "department": "CS",
+        "source_file": "policy_refund_v4.txt",
+        "source": "policy/refund-v4.pdf",
+        "section": "Điều 1: Phạm vi áp dụng"
+      }
+    },
+    {
+      "text": "Q: Hộp thư đến đầy, phải làm gì?\nA: Xóa email cũ hoặc yêu cầu tăng dung lượng qua ticket IT-ACCESS. Dung lượng tiêu chuẩn là 50GB.\n\nQ: Tôi không nhận được email từ bên ngoài?\nA: Kiểm tra thư mục Spam trước. Nếu vẫn không có, tạo ticket P2 kèm địa chỉ email gửi và thời gian gửi.",
+      "source": "it_helpdesk_faq.txt",
+      "score": 0.3995,
+      "metadata": {
+        "department": "IT",
+        "source_file": "it_helpdesk_faq.txt",
+        "section": "Section 5: Email và lịch",
+        "effective_date": "2026-01-20",
+        "access": "internal",
+        "source": "support/helpdesk-faq.md"
+      }
+    },
+    {
+      "text": "Ghi chú: Tài liệu này trước đây có tên \"Approval Matrix for System Access\".",
+      "source": "access_control_sop.txt",
+      "score": 0.3979,
+      "metadata": {
+        "department": "IT Security",
+        "section": "General",
+        "source": "it/access-control-sop.md",
+        "source_file": "access_control_sop.txt",
+        "effective_date": "2026-01-01",
+        "access": "internal"
+      }
+    }
+  ],
+  "retrieved_sources": [
+    "it_helpdesk_faq.txt",
+    "policy_refund_v4.txt",
+    "access_control_sop.txt"
+  ],
+  "policy_result": {},
+  "mcp_tools_used": [],
+  "worker_io_logs": [
+    {
+      "worker": "retrieval_worker",
+      "input": {
+        "task": "ERR-403-AUTH là lỗi gì và cách xử lý?",
+        "top_k": 3
+      },
+      "output": {
+        "chunks_count": 3,
+        "sources": [
+          "it_helpdesk_faq.txt",
+          "policy_refund_v4.txt",
+          "access_control_sop.txt"
+        ]
+      },
+      "error": null
+    },
+    {
+      "worker": "synthesis_worker",
+      "input": {
+        "task": "ERR-403-AUTH là lỗi gì và cách xử lý?",
+        "chunks_count": 3,
+        "has_policy": false
+      },
+      "output": {
+        "answer_length": 772,
+        "sources": [
+          "it_helpdesk_faq.txt",
+          "policy_refund_v4.txt",
+          "access_control_sop.txt"
+        ],
+        "confidence": 0.41
+      },
+      "error": null
+    }
+  ],
+  "retrieval_top_k": 3,
+  "final_answer": "Không thể gọi LLM, trả lời theo dạng trích dẫn trực tiếp từ tài liệu nội bộ.\n\nBằng chứng trích từ tài liệu:\n- Chính sách này áp dụng cho tất cả các đơn hàng được đặt trên hệ thống nội bộ kể từ ngày 01/02/2026. Các đơn hàng đặt trước ngày có hiệu lực sẽ áp dụng theo chính sách hoàn tiền phiên bản 3. [policy_refund_v4.txt]\n- Q: Hộp thư đến đầy, phải làm gì? A: Xóa email cũ hoặc yêu cầu tăng dung lượng qua ticket IT-ACCESS. Dung lượng tiêu chuẩn là 50GB.  Q: Tôi không nhận được email từ bên ngoài? A: Kiểm tra thư mục Spam trước. Nếu vẫn không có, tạo ticket P2 kèm địa chỉ email gửi... [it_helpdesk_faq.txt]\n- Ghi chú: Tài liệu này trước đây có tên \"Approval Matrix for System Access\". [access_control_sop.txt]\n\nKết luận: Không thêm thông tin ngoài phần trích dẫn trên.",
+  "sources": [
+    "it_helpdesk_faq.txt",
+    "policy_refund_v4.txt",
+    "access_control_sop.txt"
+  ],
+  "confidence": 0.41,
+  "history": [
+    "[supervisor] received task: ERR-403-AUTH là lỗi gì và cách xử lý?",
+    "[supervisor] route=human_review reason=task contains unknown error code (ERR-*) with high risk → human_review",
+    "[human_review] HITL triggered — awaiting human input",
+    "[retrieval_worker] retrieved 3 chunks from ['it_helpdesk_faq.txt', 'policy_refund_v4.txt', 'access_control_sop.txt']",
+    "[synthesis_worker] answer generated, confidence=0.41, sources=['it_helpdesk_faq.txt', 'policy_refund_v4.txt', 'access_control_sop.txt']",
+    "[graph] completed in 14605ms"
+  ],
+  "workers_called": [
+    "human_review",
+    "retrieval_worker",
+    "synthesis_worker"
+  ],
+  "supervisor_route": "retrieval_worker",
+  "latency_ms": 14605,
+  "run_id": "run_20260414_143439_051458",
+  "question_id": "q09"
+}

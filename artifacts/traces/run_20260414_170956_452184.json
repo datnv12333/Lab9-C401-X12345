@@ -1,0 +1,74 @@
+{
+  "task": "Tài khoản bị khóa sau bao nhiêu lần đăng nhập sai?",
+  "route_reason": "default → retrieval_worker",
+  "risk_high": false,
+  "needs_tool": false,
+  "hitl_triggered": true,
+  "retrieved_chunks": [],
+  "retrieved_sources": [],
+  "policy_result": {},
+  "mcp_tools_used": [],
+  "worker_io_logs": [
+    {
+      "worker": "retrieval_worker",
+      "input": {
+        "task": "Tài khoản bị khóa sau bao nhiêu lần đăng nhập sai?",
+        "top_k": 3,
+        "collections": [
+          "day09_it",
+          "day09_hr",
+          "day09_cs"
+        ]
+      },
+      "output": {
+        "chunks_count": 0,
+        "sources": [],
+        "collections": [
+          "day09_it",
+          "day09_hr",
+          "day09_cs"
+        ]
+      },
+      "error": null
+    },
+    {
+      "worker": "synthesis_worker",
+      "input": {
+        "task": "Tài khoản bị khóa sau bao nhiêu lần đăng nhập sai?",
+        "chunks_count": 0,
+        "has_policy": false
+      },
+      "output": {
+        "answer_length": 64,
+        "sources": [],
+        "confidence": 0.1
+      },
+      "error": null
+    }
+  ],
+  "retrieval_top_k": 3,
+  "retrieval_collections": [],
+  "final_answer": "Không đủ thông tin trong tài liệu nội bộ để trả lời câu hỏi này.",
+  "sources": [],
+  "confidence": 0.1,
+  "history": [
+    "[supervisor] received task: Tài khoản bị khóa sau bao nhiêu lần đăng nhập sai?",
+    "[supervisor] route=retrieval_worker reason=default → retrieval_worker",
+    "[retrieval_worker] retrieved 0 chunks from []",
+    "[synthesis_worker] confidence low → hitl_triggered=True",
+    "[synthesis_worker] answer generated, confidence=0.1, sources=[]",
+    "[graph] completed in 25746ms"
+  ],
+  "workers_called": [
+    "retrieval_worker",
+    "synthesis_worker"
+  ],
+  "supervisor_route": "retrieval_worker",
+  "latency_ms": 25746,
+  "run_id": "run_20260414_170956_452184",
+  "supervisor_mode": "keyword",
+  "supervisor_model": "",
+  "supervisor_raw_response": "",
+  "supervisor_used_fallback": true,
+  "question_id": "q04"
+}
