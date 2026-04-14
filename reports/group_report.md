@@ -1,27 +1,17 @@
 # Báo Cáo Nhóm — Lab Day 09: Multi-Agent Orchestration
 
-**Tên nhóm:** ___________  
-**Thành viên:**
+**Tên nhóm:** X12345  
+**Thành viên:** Nguyễn Văn Đạt
 | Tên | Vai trò | Email |
 |-----|---------|-------|
-| ___ | Supervisor Owner | ___ |
-| ___ | Worker Owner | ___ |
-| ___ | MCP Owner | ___ |
-| ___ | Trace & Docs Owner | ___ |
+| dat | Supervisor Owner | datnv12333@gmail.com |
+| dat | Worker Owner | datnv12333@gmail.com |
+| dat | MCP Owner | datnv12333@gmail.com |
+| dat | Trace & Docs Owner | datnv12333@gmail.com |
 
-**Ngày nộp:** ___________  
-**Repo:** ___________  
+**Ngày nộp:** 2026-04-14  
+**Repo:** `day09/repo`  
 **Độ dài khuyến nghị:** 600–1000 từ
-
----
-
-> **Hướng dẫn nộp group report:**
-> 
-> - File này nộp tại: `reports/group_report.md`
-> - Deadline: Được phép commit **sau 18:00** (xem SCORING.md)
-> - Tập trung vào **quyết định kỹ thuật cấp nhóm** — không trùng lặp với individual reports
-> - Phải có **bằng chứng từ code/trace** — không mô tả chung chung
-> - Mỗi mục phải có ít nhất 1 ví dụ cụ thể từ code hoặc trace thực tế của nhóm
 
 ---
 
@@ -32,19 +22,20 @@
 
 **Hệ thống tổng quan:**
 
-_________________
+Nhóm X12345 (solo) triển khai pipeline **Supervisor–Worker** trong `graph.py`: `Supervisor` route → `retrieval_worker`/`policy_tool_worker` (có `human_review` placeholder) → `synthesis_worker`. Mỗi câu sinh 1 trace JSON trong `artifacts/traces/` để debug theo bước.
 
 **Routing logic cốt lõi:**
 > Mô tả logic supervisor dùng để quyết định route (keyword matching, LLM classifier, rule-based, v.v.)
 
-_________________
+Supervisor ưu tiên LLM routing khi có key; nếu không có thì fallback keyword. Rule chính: refund/policy/access/emergency → `policy_tool_worker`; P1/escalation/SLA → `retrieval_worker`; `ERR-*` → `human_review`.
 
 **MCP tools đã tích hợp:**
 > Liệt kê tools đã implement và 1 ví dụ trace có gọi MCP tool.
 
-- `search_kb`: ___________________
-- `get_ticket_info`: ___________________
-- ___________________: ___________________
+
+- `search_kb`, `get_ticket_info`, `check_access_permission` (mock MCP trong `mcp_server.py`)
+
+Ví dụ trace có MCP: `q15` gọi `get_ticket_info(P1-LATEST)` trong `artifacts/traces/run_20260414_143604_003569.json`.
 
 ---
 
@@ -53,28 +44,30 @@ _________________
 > Chọn **1 quyết định thiết kế** mà nhóm thảo luận và đánh đổi nhiều nhất.
 > Phải có: (a) vấn đề gặp phải, (b) các phương án cân nhắc, (c) lý do chọn phương án đã chọn.
 
-**Quyết định:** ___________________
+**Quyết định:** Thiết kế supervisor theo hướng **LLM-first nhưng bắt buộc có keyword fallback + normalize output theo contract**.
 
 **Bối cảnh vấn đề:**
 
-_________________
+Nếu LLM route lỗi (thiếu key/format sai) thì pipeline dừng ngay; còn keyword-only thì ổn định nhưng kém linh hoạt và khó chuẩn hoá output.
 
-**Các phương án đã cân nhắc:**
-
-| Phương án | Ưu điểm | Nhược điểm |
-|-----------|---------|-----------|
-| ___ | ___ | ___ |
-| ___ | ___ | ___ |
+**Các phương án đã cân nhắc:** Keyword-only vs Hybrid (LLM + fallback + normalize).
 
 **Phương án đã chọn và lý do:**
 
-_________________
+Chọn **hybrid**: nếu có key thì dùng LLM để route tốt hơn, còn không thì fallback keyword để pipeline vẫn chạy. Normalize giúp đảm bảo route/flags đúng contract để worker downstream không bị vỡ.
 
 **Bằng chứng từ trace/code:**
 > Dẫn chứng cụ thể (VD: route_reason trong trace, đoạn code, v.v.)
 
 ```
-[NHÓM ĐIỀN VÀO ĐÂY — ví dụ trace hoặc code snippet]
+# Code (graph.py): dùng OpenAI nếu có key, lỗi thì fallback keyword
+if bool(os.getenv("OPENAI_API_KEY")):
+    ... _call_openai_supervisor(...) ...
+else:
+    decision = _keyword_supervisor_decision(task)
+
+# Trace (q15): có MCP call
+"mcp_tools_used": [{"tool": "get_ticket_info", "input": {"ticket_id": "P1-LATEST"}, ...}]
 ```
 
 ---
@@ -86,22 +79,21 @@ _________________
 > - Câu nào pipeline xử lý tốt nhất?
 > - Câu nào pipeline fail hoặc gặp khó khăn?
 
-**Tổng điểm raw ước tính:** ___ / 96
+**Tổng điểm raw ước tính:** ~0 / 96 (run hiện tại abstain 10/10)
 
 **Câu pipeline xử lý tốt nhất:**
-- ID: ___ — Lý do tốt: ___________________
+- ID: `gq07` — Câu hỏi “mức phạt tài chính” không có trong docs, pipeline abstain đúng (record `gq07` trong `artifacts/grading_run.jsonl`).
 
 **Câu pipeline fail hoặc partial:**
-- ID: ___ — Fail ở đâu: ___________________  
-  Root cause: ___________________
+- ID: `gq01` — Fail vì `sources=[]` nên abstain; root cause là retrieval/index chưa sẵn, `confidence=0.1` (record `gq01` trong `artifacts/grading_run.jsonl`).
 
 **Câu gq07 (abstain):** Nhóm xử lý thế nào?
 
-_________________
+Pipeline chỉ trả lời khi có evidence; nếu `sources=[]` thì abstain và set `confidence=0.1`.
 
 **Câu gq09 (multi-hop khó nhất):** Trace ghi được 2 workers không? Kết quả thế nào?
 
-_________________
+Có. `gq09` đi qua `retrieval_worker` + `policy_tool_worker` + `synthesis_worker` nhưng vẫn abstain vì `sources=[]`, nên không ghép được SLA + access (record `gq09` trong `artifacts/grading_run.jsonl`).
 
 ---
 
@@ -111,15 +103,15 @@ _________________
 
 **Metric thay đổi rõ nhất (có số liệu):**
 
-_________________
+Day 09 khác biệt rõ nhất ở **observability**: có `route_reason`/`workers_called`. Batch 15 traces: `context recall=87.5% (14/16)`, `avg_confidence=0.617`, `avg_latency=13096ms`, multi-hop hit rate `50% (1/2)` (theo `docs/single_vs_multi_comparison.md`).
 
 **Điều nhóm bất ngờ nhất khi chuyển từ single sang multi-agent:**
 
-_________________
+Multi-agent không tự động tăng “độ đúng” nếu retrieval không đổi; lợi ích chính là khoanh vùng lỗi nhanh (vd `q13` thiếu `sla_p1_2026.txt`).
 
 **Trường hợp multi-agent KHÔNG giúp ích hoặc làm chậm hệ thống:**
 
-_________________
+Với câu đơn giản, multi-agent chủ yếu tăng latency; nếu indexing chưa xong thì dễ abstain hàng loạt.
 
 ---
 
@@ -131,22 +123,19 @@ _________________
 
 | Thành viên | Phần đã làm | Sprint |
 |------------|-------------|--------|
-| ___ | ___________________ | ___ |
-| ___ | ___________________ | ___ |
-| ___ | ___________________ | ___ |
-| ___ | ___________________ | ___ |
+| Nguyễn Văn Đạt | `graph.py` (supervisor + orchestrator), workers, MCP mock server, trace/eval/docs | 1–4 |
 
 **Điều nhóm làm tốt:**
 
-_________________
+Làm một mình giúp thống nhất kiến trúc và triển khai nhanh end-to-end.
 
 **Điều nhóm làm chưa tốt hoặc gặp vấn đề về phối hợp:**
 
-_________________
+Thiếu review chéo và indexing/retrieval chưa ổn định.
 
 **Nếu làm lại, nhóm sẽ thay đổi gì trong cách tổ chức?**
 
-_________________
+Thêm smoke test “index OK” trước khi chạy grading.
 
 ---
 
@@ -154,7 +143,7 @@ _________________
 
 > 1–2 cải tiến cụ thể với lý do có bằng chứng từ trace/scorecard.
 
-_________________
+1) Ổn định indexing để collections luôn có data trước grading (hiện `sources=[]` trong `artifacts/grading_run.jsonl`). 2) Thêm retry cho câu multi-hop: chưa kéo được `sla_p1_2026.txt` thì tự động thử lại rồi mới abstain.
 
 ---
 

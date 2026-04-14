@@ -1,6 +1,6 @@
 # System Architecture — Lab Day 09
 
-**Nhóm:** ___________  
+**Nhóm:** X12345  
 **Ngày:** 2026-04-14  
 **Version:** 1.0
 
